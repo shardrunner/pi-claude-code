@@ -919,12 +919,7 @@ export function rewriteInitialRequest(
     messages.splice(1, systemEnd - 1, ...(structuredClone(initialSystemMessages) as NativeRequestMessage[]));
   }
   if (messages) {
-    messages = withoutRepeatedSystemMessages(messages);
-    payload.messages = messages;
-  }
-
-  if (messages) {
-    messages = withoutStaleDateReminders(messages);
+    messages = withoutStaleDateReminders(withoutRepeatedSystemMessages(messages));
     payload.messages = messages;
   }
 
